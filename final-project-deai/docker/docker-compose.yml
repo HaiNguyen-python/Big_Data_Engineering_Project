@@ -1,0 +1,24 @@
+services:
+  # Object Storage
+  minio-server:
+    image: quay.io/minio/minio
+    container_name: final-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+
+  # Spark Single Node
+  spark-server:
+    image: apache/spark:3.5.0
+    container_name: final-spark
+    user: root
+    environment:
+      - SPARK_MODE=master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      - "8181:8080"
+      - "7077:7077"
